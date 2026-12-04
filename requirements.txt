@@ -1,0 +1,9 @@
+# Week 1 (generator + scorer) needs only the stdlib. The rest is for weeks 2+.
+pymupdf
+phonenumbers
+dateparser
+rapidfuzz
+spacy
+pydantic
+neo4j
+pytest

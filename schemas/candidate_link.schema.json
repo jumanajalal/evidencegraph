@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CandidateLink",
+  "description": "Output of the correlation stage. A lead for review, never proof.",
+  "type": "object",
+  "required": ["case_a", "case_b", "link_type", "evidence"],
+  "properties": {
+    "case_a": {"type": "string"},
+    "case_b": {"type": "string"},
+    "link_type": {"enum": ["shared_phone", "location_temporal", "indirect"]},
+    "evidence": {
+      "type": "array",
+      "description": "graph path elements, each traceable to a source span",
+      "items": {
+        "type": "object",
+        "required": ["kind", "value", "source_case"],
+        "properties": {
+          "kind": {"enum": ["phone", "location", "event"]},
+          "value": {"type": "string"},
+          "source_case": {"type": "string"},
+          "start": {"type": "integer"},
+          "end": {"type": "integer"}
+        }
+      }
+    }
+  }
+}
